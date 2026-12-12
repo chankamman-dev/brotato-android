@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="download" src="https://img.shields.io/badge/%E2%AC%87_%E4%B8%8B%E8%BD%BD_APK-v1.0.0_(22.5_MB)-2ea44f?style=flat-square"></a>
-  <img alt="game" src="https://img.shields.io/badge/Brotato_PC-1.2.0.1-c0392b?style=flat-square">
+  <a href="../../releases/latest/download/Brotato-android-release.apk"><img alt="下载 APK v1.1.0" src="https://img.shields.io/badge/%E2%AC%87_%E4%B8%8B%E8%BD%BD_APK-v1.1.0_(22.5_MB)-2ea44f?style=flat-square"></a>
+  <img alt="game" src="https://img.shields.io/badge/Brotato_PC-1.2.0.6-c0392b?style=flat-square">
   <img alt="engine" src="https://img.shields.io/badge/Godot-3.6.2_Android-478cbf?style=flat-square">
   <img alt="steam" src="https://img.shields.io/badge/Steam-JavaSteam-1b2838?style=flat-square">
   <img alt="startup" src="https://img.shields.io/badge/%E5%86%B7%E5%90%AF%E5%8A%A8-4.5_%E7%A7%92-ff8833?style=flat-square">
@@ -38,7 +38,7 @@
 
 | 步骤 | 操作 | 说明 |
 |:---:|---|---|
-| **① 安装空壳 APK** | 从 [**Releases**](../../releases/latest) 下载安装 **`Brotato-android-release.apk`**（22.5 MB，`arm64-v8a`） | 安装包只含 Godot 3.6.2 安卓运行时与 JavaSteam 桥接层 |
+| **① 安装空壳 APK** | 下载 [**`Brotato-android-release.apk`**](../../releases/latest/download/Brotato-android-release.apk)（22.5 MB，`arm64-v8a`） | 从 v1.0.0 升级时请直接覆盖安装，保留本机数据。[查看更新说明](../../releases/latest) |
 | **② 扫码或导包** | 打开应用，用手机 **Steam 令牌扫码登录**（密码不经过本机） | 首次会自动从 Steam 下载 `Brotato.pck`（281 MB）；也可直接导入从电脑拷过来的 `Brotato.pck` |
 | **③ 跨端接着玩** | 首次同步完云存档、DLC 和创意工坊后，自动进入游戏 | **之后每次点图标直接进游戏（约 4.5 秒）**，存档在后台与电脑双向同步 |
 
@@ -56,7 +56,7 @@
 
 | 对比项 | 官方手机版（Erabit） | **本项目（PC Steam 原版移植）** |
 |---|---|---|
-| **游戏内核与版本** | Unity 重写，独立版本线（1.3.x） | ✅ **PC 原版 `Brotato.pck`（1.2.0.1），零字节改动，与 Steam 同步更新** |
+| **游戏内核与版本** | Unity 重写，独立版本线（1.3.x） | ✅ **使用 Steam 的 PC 版 `Brotato.pck`，已测试 1.2.0.6** |
 | **存档与跨端进度** | 自有格式，与电脑不互通 | ✅ **Steam Auto-Cloud 双向云存档**：电脑玩到一半，拿起掌机接着打 |
 | **DLC（深渊恐惧 / 远古恐惧）** | 手机端需单独内购 / 更新滞后 | ✅ **直接按你 Steam 账号已购 DLC 自动解锁** |
 | **创意工坊（Workshop）** | ❌ 无创意工坊 | ✅ **自动下载 Steam 订阅模组**，交由游戏内置 Mod Loader 加载 |

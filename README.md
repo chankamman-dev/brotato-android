@@ -13,8 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="download" src="https://img.shields.io/badge/%E2%AC%87_Download_APK-v1.0.0_(22.5_MB)-2ea44f?style=flat-square"></a>
-  <img alt="game" src="https://img.shields.io/badge/Brotato_PC-1.2.0.1-c0392b?style=flat-square">
+  <a href="../../releases/latest/download/Brotato-android-release.apk"><img alt="Download APK v1.1.0" src="https://img.shields.io/badge/%E2%AC%87_Download_APK-v1.1.0_(22.5_MB)-2ea44f?style=flat-square"></a>
+  <img alt="game" src="https://img.shields.io/badge/Brotato_PC-1.2.0.6-c0392b?style=flat-square">
   <img alt="engine" src="https://img.shields.io/badge/Godot-3.6.2_Android-478cbf?style=flat-square">
   <img alt="steam" src="https://img.shields.io/badge/Steam-JavaSteam-1b2838?style=flat-square">
   <img alt="startup" src="https://img.shields.io/badge/Cold_Boot-4.5_s-ff8833?style=flat-square">
@@ -39,7 +39,7 @@
 
 | Step | Action | Details |
 |:---:|---|---|
-| **① Install the Shell APK** | Download **`Brotato-android-release.apk`** (~22.5 MB, `arm64-v8a`) from [**Releases**](../../releases/latest) | Contains only the official Godot 3.6.2 Android runtime and our JavaSteam bridge |
+| **① Install the Shell APK** | Download [**`Brotato-android-release.apk`**](../../releases/latest/download/Brotato-android-release.apk) (~22.5 MB, `arm64-v8a`) | Install over v1.0.0 to keep your local data. [Release notes](../../releases/latest) |
 | **② Scan QR or Import `.pck`** | Open the app and scan the QR code with your **Steam Mobile App** (your password never touches the device) | Automatically downloads `Brotato.pck` (281 MB) from Steam, or lets you import a local `Brotato.pck` copied from your PC |
 | **③ Play Across PC & Handheld** | First setup syncs Cloud saves, DLC ownership, and Workshop mods | **Every launch after that boots straight into the game in ~4.5 seconds** with background Cloud sync |
 
@@ -57,7 +57,7 @@ The official mobile version is a separate Unity rewrite by another studio (Erabi
 
 | Feature | Official Mobile Port (Erabit) | **This Project (PC Steam Edition on Android)** |
 |---|---|---|
-| **Codebase & Version** | Separate Unity rewrite (1.3.x branch) | ✅ **Unmodified PC `Brotato.pck` (1.2.0.1), updated directly from Steam** |
+| **Codebase & Version** | Separate Unity rewrite (1.3.x branch) | ✅ **PC `Brotato.pck` from Steam, tested with 1.2.0.6** |
 | **Saves & Cross-Progression** | Proprietary mobile save, isolated from PC | ✅ **Two-Way Steam Auto-Cloud**: start a run on PC, continue on your handheld |
 | **DLCs (*Abyssal Terrors* / *Primal Dread*)** | Separate mobile IAPs / delayed rollout | ✅ **Unlocked automatically from your Steam account's DLC ownership** |
 | **Steam Workshop Mods** | ❌ No Workshop support | ✅ **Auto-downloads subscribed Steam Workshop mods** into the built-in Mod Loader |

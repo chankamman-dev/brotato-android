@@ -43,6 +43,12 @@
 | **② Scan QR or Import `.pck`** | Open the app and scan the QR code with your **Steam Mobile App** (your password never touches the device) | Automatically downloads `Brotato.pck` (281 MB) from Steam, or lets you import a local `Brotato.pck` copied from your PC |
 | **③ Play Across PC & Handheld** | First setup syncs Cloud saves, DLC ownership, and Workshop mods | **Every launch after that boots straight into the game in ~4.5 seconds** with background Cloud sync |
 
+### Phone controls (Android build 2 and later)
+
+- After importing a local pack, tap **离线游玩** to play offline. On short displays, the instructions scroll while the action buttons stay visible.
+- During a solo wave, touch and drag anywhere on the left half of the playfield to move. Lift to stop. With a controller connected, the stick appears only while touching. Turn off **Mouse Only** in the game settings to use the stick.
+- Use Android Back to pause and press it again to resume. If the first edge swipe only reveals the system bars, swipe again. In menus, Back works like Esc on PC.
+
 ---
 
 ## 🆚 Why Not the Official Mobile Port?

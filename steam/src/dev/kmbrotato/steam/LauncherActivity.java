@@ -31,6 +31,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.io.File;
@@ -62,6 +63,7 @@ public final class LauncherActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private View root;
     private LinearLayout cardBody, buttons;
+    private ScrollView cardScroll;
     private TextView cardKicker, cardTitle, cardText, cardFoot;
     private Step[] steps;
     private volatile boolean busy;
@@ -219,23 +221,27 @@ public final class LauncherActivity extends Activity {
         busy = true;
         int me = open("STEAM 登录", "用 Steam 手机应用扫码", null);
         LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        boolean stack = getResources().getConfiguration().screenWidthDp < 460;
+        row.setOrientation(stack ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER);
         FrameLayout box = new FrameLayout(this);
         box.setBackground(round(Color.WHITE, 0, 0, dp(12)));
         box.setPadding(dp(10), dp(10), dp(10), dp(10));
         ImageView qr = new ImageView(this);
         ProgressBar wait = spinner(dp(36));
-        box.addView(qr, new FrameLayout.LayoutParams(dp(180), dp(180)));
+        // Leave room for the heading and Cancel on short screens. Below this size scroll instead.
+        int edge = dp(Math.max(128, Math.min(180, getResources().getConfiguration().screenHeightDp - 190)));
+        box.addView(qr, new FrameLayout.LayoutParams(edge, edge));
         box.addView(wait, new FrameLayout.LayoutParams(dp(36), dp(36), Gravity.CENTER));
-        row.addView(box);
+        row.addView(box, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout how = column();
-        how.setPadding(dp(20), 0, 0, 0);
+        how.setPadding(stack ? 0 : dp(20), stack ? dp(10) : 0, 0, 0);
         how.addView(numbered(1, "打开手机上的 Steam 应用"));
         how.addView(numbered(2, "点底部的盾牌图标（Steam 令牌）"));
-        how.addView(numbered(3, "点“扫描二维码”，对准左边的码"));
+        how.addView(numbered(3, "点“扫描二维码”，对准屏幕上的码"));
         how.addView(numbered(4, "在手机上确认登录"));
-        row.addView(how, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (stack) row.addView(how);
+        else row.addView(how, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         cardBody.addView(row);
         foot("二维码会自动刷新。密码不会经过这台设备。");
         setButtons(new String[] { "取消" }, new Runnable[] { () -> { busy = false; showSignedOut(); } });
@@ -473,8 +479,12 @@ public final class LauncherActivity extends Activity {
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(40), dp(24), dp(40), dp(24));
+        row.setGravity(Gravity.CENTER);
+        int width = getResources().getConfiguration().screenWidthDp;
+        boolean compact = getResources().getConfiguration().screenHeightDp < 440;
+        int side = dp(width < 760 ? 16 : 40);
+        int vertical = dp(compact ? 10 : 24);
+        row.setPadding(side, vertical, side, vertical);
 
         // The game.
         LinearLayout left = column();
@@ -502,12 +512,13 @@ public final class LauncherActivity extends Activity {
         ver.setText("Steam 版 · " + versionName());
         ver.setPadding(0, dp(18), 0, 0);
         left.addView(ver);
-        row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (width >= 720) row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         // The card.
         LinearLayout card = column();
         card.setBackground(round(CARD, CARD_EDGE, dp(1), dp(18)));
-        card.setPadding(dp(28), dp(24), dp(28), dp(22));
+        int inset = dp(width < 540 ? 16 : 28);
+        card.setPadding(inset, dp(compact ? 12 : 24), inset, dp(compact ? 12 : 22));
         card.setElevation(dp(8));
         cardKicker = text(12, ACCENT, true);
         cardKicker.setLetterSpacing(0.12f);
@@ -517,19 +528,27 @@ public final class LauncherActivity extends Activity {
         cardText.setPadding(0, dp(8), 0, 0);
         cardText.setLineSpacing(0, 1.15f);
         cardBody = column();
-        cardBody.setPadding(0, dp(16), 0, 0);
+        cardBody.setPadding(0, dp(compact ? 10 : 16), 0, 0);
         cardFoot = text(12, FAINT, false);
-        cardFoot.setPadding(0, dp(14), 0, 0);
+        cardFoot.setPadding(0, dp(compact ? 8 : 14), 0, 0);
         buttons = new LinearLayout(this);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
-        buttons.setPadding(0, dp(18), 0, 0);
-        card.addView(cardKicker);
-        card.addView(cardTitle);
-        card.addView(cardText);
-        card.addView(cardBody);
-        card.addView(cardFoot);
+        buttons.setPadding(0, dp(compact ? 10 : 18), 0, 0);
+        // On a 360dp-high phone the signed-out page used to leave no height for either button.
+        // Only the explanation/checklist scrolls. Reserve the action row even with large fonts.
+        LinearLayout content = column();
+        content.addView(cardKicker);
+        content.addView(cardTitle);
+        content.addView(cardText);
+        content.addView(cardBody);
+        content.addView(cardFoot);
+        cardScroll = new ScrollView(this);
+        cardScroll.addView(content);
+        card.addView(cardScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         card.addView(buttons);
-        row.addView(card, new LinearLayout.LayoutParams(dp(500), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(card, new LinearLayout.LayoutParams(Math.min(dp(500), dp(width) - 2 * side),
+                ViewGroup.LayoutParams.WRAP_CONTENT));
 
         frame.addView(row, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         root = frame;
@@ -547,7 +566,7 @@ public final class LauncherActivity extends Activity {
         cardText.setVisibility(text == null ? View.GONE : View.VISIBLE);
         cardBody.removeAllViews();
         foot("");
-        View v = (View) cardBody.getParent();
+        View v = (View) buttons.getParent();
         v.setAlpha(0f);
         v.setTranslationY(dp(10));
         v.animate().alpha(1f).translationY(0).setDuration(220).setInterpolator(new DecelerateInterpolator()).start();
@@ -664,7 +683,11 @@ public final class LauncherActivity extends Activity {
     }
 
     private void setButtons(String[] labels, Runnable[] actions) {
+        cardScroll.scrollTo(0, 0);
         buttons.removeAllViews();
+        boolean narrow = getResources().getConfiguration().screenWidthDp < 540
+                || getResources().getConfiguration().fontScale > 1.2f;
+        int pad = dp(narrow ? 8 : 26);
         for (int k = 0; k < labels.length; k++) {
             Button btn = new Button(this);
             btn.setText(labels[k]);
@@ -673,7 +696,7 @@ public final class LauncherActivity extends Activity {
             btn.setTextColor(TEXT);
             btn.setAllCaps(false);
             btn.setBackground(buttonBg(k == 0));
-            btn.setPadding(dp(26), dp(11), dp(26), dp(11));
+            btn.setPadding(pad, dp(11), pad, dp(11));
             btn.setMinHeight(0);
             btn.setMinimumHeight(0);
             btn.setMinWidth(0);
@@ -682,8 +705,9 @@ public final class LauncherActivity extends Activity {
             btn.setOnFocusChangeListener((v, has) -> v.animate().scaleX(has ? 1.04f : 1f).scaleY(has ? 1.04f : 1f).setDuration(120).start());
             final Runnable a = actions[k];
             btn.setOnClickListener(v -> a.run());
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = dp(12);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(narrow ? 0 : ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, narrow ? 1 : 0);
+            if (k + 1 < labels.length) lp.rightMargin = dp(narrow ? 8 : 12);
             buttons.addView(btn, lp);
         }
         buttons.setVisibility(labels.length == 0 ? View.GONE : View.VISIBLE);

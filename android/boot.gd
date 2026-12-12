@@ -26,6 +26,11 @@ func _ready() -> void:
 		var done = Engine.get_singleton("Steam").waitForSaves(12000)
 		print("android boot: saves ", "ready" if done else "not synced (offline?)", " after ", OS.get_ticks_msec() - t0, " ms")
 
+	# Load after mounting the overlay, once the game's autoloads exist.
+	var gameplay = load("res://android/gameplay.gd")
+	if gameplay != null:
+		add_child(gameplay.new())
+
 
 func _init() -> void:
 	if ProjectSettings.load_resource_pack(ANDROID_OVERLAY, true):

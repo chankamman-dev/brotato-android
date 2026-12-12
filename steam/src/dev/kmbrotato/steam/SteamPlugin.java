@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
 
 import java.util.Arrays;
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.Locale;
 
 import org.godotengine.godot.Godot;
+import org.godotengine.godot.GodotLib;
 import org.godotengine.godot.plugin.GodotPlugin;
 
 // The engine singleton "Steam" for the Android build. On PC it is GodotSteam, compiled into
@@ -90,6 +92,15 @@ public final class SteamPlugin extends GodotPlugin {
     @Override
     public void onMainPause() {
         if (app != null) CloudBridge.flush(app);
+    }
+
+    @Override
+    public boolean onMainBackPressed() {
+        // Match GodotInputHandler's keyboard path. Brotato checks Escape on release
+        // for both ui_pause in a run and ui_cancel in menus.
+        GodotLib.key(0, KeyEvent.KEYCODE_ESCAPE, 0, true);
+        GodotLib.key(0, KeyEvent.KEYCODE_ESCAPE, 0, false);
+        return true; // Suppress Godot's default Back-to-quit notification.
     }
 
     private Context ctx() {
